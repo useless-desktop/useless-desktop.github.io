@@ -1,0 +1,120 @@
+// ============================================
+// useless-desktop — Design Tokens
+// Color values reference CSS custom properties for
+// theme switching (light/dark) via data-theme attr.
+// ============================================
+
+// --- Color Palette (→ CSS custom properties) ---
+$color-bg-base:        var(--bg-base, #eef2f8);
+$color-text-primary:   var(--text-primary, #1a1a2e);
+$color-text-secondary: var(--text-secondary, #4a4a6a);
+$color-text-muted:     var(--text-muted, #8888a0);
+$color-accent:         var(--accent, #5b7cfa);
+$color-accent-2:       var(--accent-2, #9d5bfa);
+$color-accent-3:       var(--accent-3, #fa5b9d);
+$color-accent-warm:    var(--accent-warm, #fa8e5b);
+
+// --- Glass Surfaces (→ CSS custom properties) ---
+$glass-bg:             var(--glass-bg, rgba(255, 255, 255, 0.55));
+$glass-bg-strong:      var(--glass-bg-strong, rgba(255, 255, 255, 0.72));
+$glass-bg-subtle:      var(--glass-bg-subtle, rgba(255, 255, 255, 0.35));
+$glass-border:         var(--glass-border, rgba(255, 255, 255, 0.45));
+$glass-border-inner:   var(--glass-border-inner, rgba(255, 255, 255, 0.25));
+$glass-highlight:      var(--glass-highlight, rgba(255, 255, 255, 0.65));
+
+// --- Blur ---
+$blur-std:     20px;
+$blur-strong:  40px;
+$blur-nav:     60px;
+$blur-light:   12px;
+
+// --- Shadows (→ CSS custom properties) ---
+$shadow-sm:    var(--shadow-sm, 0 2px 8px rgba(30, 30, 60, 0.06));
+$shadow-md:    var(--shadow-md, 0 8px 32px rgba(30, 30, 60, 0.10));
+$shadow-lg:    var(--shadow-lg, 0 16px 48px rgba(30, 30, 60, 0.14));
+$shadow-glow:  var(--shadow-glow, 0 0 40px rgba(91, 124, 250, 0.15));
+$shadow-inset: var(--shadow-inset, inset 0 1px 1px rgba(255, 255, 255, 0.5));
+
+// --- Radius ---
+$radius-xs:  8px;
+$radius-sm:  12px;
+$radius-md:  16px;
+$radius-lg:  24px;
+$radius-xl:  32px;
+$radius-pill: 999px;
+
+// --- Spacing ---
+$space-xs:  0.5rem;
+$space-sm:  1rem;
+$space-md:  1.5rem;
+$space-lg:  2.5rem;
+$space-xl:  4rem;
+$space-2xl: 6rem;
+
+// --- Container ---
+$container-max: 1200px;
+$container-pad: 2rem;
+
+// --- Transitions ---
+$ease-glass:  cubic-bezier(0.4, 0, 0.2, 1);
+$ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+$dur-fast:    0.2s;
+$dur-med:     0.4s;
+$dur-slow:    0.6s;
+
+// --- Breakpoints ---
+$bp-sm:  640px;
+$bp-md:  768px;
+$bp-lg:  1024px;
+$bp-xl:  1280px;
+
+// --- Typography ---
+$font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+
+// --- Gradients (→ CSS custom properties) ---
+$grad-accent: var(--grad-accent, linear-gradient(135deg, #5b7cfa 0%, #9d5bfa 50%, #fa5b9d 100%));
+$grad-text:   var(--grad-text, linear-gradient(135deg, #5b7cfa 0%, #9d5bfa 100%));
+$grad-warm:   var(--grad-warm, linear-gradient(135deg, #fa8e5b 0%, #fa5b9d 100%));
+
+// --- Mixins ---
+@mixin glass($bg: $glass-bg, $blur: $blur-std) {
+  background: $bg;
+  backdrop-filter: blur($blur) saturate(180%);
+  -webkit-backdrop-filter: blur($blur) saturate(180%);
+  border: 1px solid $glass-border;
+  box-shadow: $shadow-md, $shadow-inset;
+}
+
+@mixin glass-hover {
+  background: $glass-bg-strong;
+  box-shadow: $shadow-lg, $shadow-glow, $shadow-inset;
+  transform: translateY(-2px);
+}
+
+@mixin glass-card {
+  @include glass;
+  border-radius: $radius-lg;
+  transition: background 0.4s $ease-glass,
+              border-color 0.4s $ease-glass,
+              box-shadow 0.4s $ease-glass,
+              transform 0.4s $ease-glass;
+  
+  &:hover {
+    @include glass-hover;
+  }
+}
+
+@mixin respond-to($bp) {
+  @media (max-width: $bp) {
+    @content;
+  }
+}
+
+@mixin gradient-text($grad: $grad-text) {
+  background: $grad;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}

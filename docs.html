@@ -1,0 +1,110 @@
+---
+layout: page
+title_key: "docs_title"
+subtitle_key: "docs_subtitle"
+permalink: /docs/
+---
+
+{% assign t = site.data.i18n[site.active_lang] %}
+{% assign sorted_products = site.products | sort: "order" %}
+{% assign infra_products = sorted_products | where: "category", t.cat_infra %}
+{% assign ui_products = sorted_products | where: "category", t.cat_ui %}
+{% assign app_products = sorted_products | where: "category", t.cat_app %}
+
+<!-- ===== Architecture Overview ===== -->
+<h2>{{ t.docs_arch_title }}</h2>
+<p>{{ t.docs_arch_desc }}</p>
+
+<div class="docs-arch" data-reveal>
+  <div class="arch-layer arch-layer-app">
+    <span class="arch-layer-label">{{ t.docs_arch_app_layer }}</span>
+    <div class="arch-layer-items">
+      {% for p in app_products %}
+      <span class="arch-item">{{ p.name }}</span>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+  </div>
+  <div class="arch-layer arch-layer-ui">
+    <span class="arch-layer-label">{{ t.docs_arch_ui_layer }}</span>
+    <div class="arch-layer-items">
+      {% for p in ui_products %}
+      <span class="arch-item">{{ p.name }}</span>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+  </div>
+  <div class="arch-layer arch-layer-base">
+    <span class="arch-layer-label">{{ t.docs_arch_base_layer }}</span>
+    <div class="arch-layer-items">
+      {% for p in infra_products %}
+      <span class="arch-item">{{ p.name }}</span>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- ===== Documentation Cards ===== -->
+<h2>{{ t.docs_components_title }}</h2>
+
+<div class="grid grid-2 docs-grid">
+  {% assign sorted_docs = site.docs | sort: "order" %}
+  {% for doc in sorted_docs %}
+  <div class="docs-card" data-reveal>
+    <div class="docs-card-header">
+      <div class="docs-icon{% if doc.icon_class %} {{ doc.icon_class }}{% endif %}">
+        {% include icon.html name=doc.icon size=22 %}
+      </div>
+      <div>
+        <h3>{{ doc.name }}</h3>
+        <span class="badge{% if doc.badge_class %} {{ doc.badge_class }}{% endif %}">{{ doc.badge }}</span>
+      </div>
+    </div>
+    <p class="docs-desc">{{ doc.description }}</p>
+    <ul class="docs-links">
+      {% for link in doc.links %}
+      <li><a href="#">{{ link }}<span class="docs-link-arrow">{% include icon.html name="arrow-right" size=16 %}</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- ===== Quick Start ===== -->
+<h2>{{ t.docs_quickstart_title }}</h2>
+<div class="docs-quickstart glass-card" data-reveal>
+  <div class="docs-quickstart-step">
+    <span class="step-number">1</span>
+    <div>
+      <h4>{{ t.docs_qs_clone_title }}</h4>
+      <p>{{ t.docs_qs_clone_desc }}</p>
+      <div class="code-block">
+        <code>git clone https://github.com/useless-desktop/useless-desktop.github.io.git</code>
+      </div>
+    </div>
+  </div>
+  <div class="docs-quickstart-step">
+    <span class="step-number">2</span>
+    <div>
+      <h4>{{ t.docs_qs_deps_title }}</h4>
+      <p>{{ t.docs_qs_deps_desc }}</p>
+      <div class="code-block">
+        <code># Ubuntu / Debian<br>sudo apt install qt6-base-dev cmake g++<br><br># macOS<br>brew install qt cmake</code>
+      </div>
+    </div>
+  </div>
+  <div class="docs-quickstart-step">
+    <span class="step-number">3</span>
+    <div>
+      <h4>{{ t.docs_qs_build_title }}</h4>
+      <p>{{ t.docs_qs_build_desc }}</p>
+      <div class="code-block">
+        <code>mkdir build &amp;&amp; cd build<br>cmake .. -DCMAKE_BUILD_TYPE=Release<br>cmake --build . --parallel</code>
+      </div>
+    </div>
+  </div>
+</div>

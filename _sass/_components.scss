@@ -1,0 +1,629 @@
+// ============================================
+// Components — Header, Footer, Cards, Buttons
+// ============================================
+
+// ===== Header / Navigation =====
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: $space-sm $container-pad;
+  
+  @include respond-to($bp-sm) {
+    padding: 0.75rem 1rem;
+  }
+}
+
+.nav-glass {
+  @include glass($glass-bg-strong, $blur-nav);
+  border-radius: $radius-pill;
+  max-width: $container-max;
+  margin: 0 auto;
+  padding: 0.6rem 0.8rem 0.6rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  position: relative;
+  transition: background 0.4s $ease-glass, border-color 0.4s $ease-glass;
+  
+  // Liquid Glass: top rim light
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 8px;
+    right: 8px;
+    height: 1px;
+    background: var(--nav-glass-rim,
+      linear-gradient(90deg,
+        transparent 0%,
+        rgba(255,255,255,0.7) 20%,
+        rgba(255,255,255,0.9) 50%,
+        rgba(255,255,255,0.7) 80%,
+        transparent 100%
+      )
+    );
+    z-index: 2;
+    pointer-events: none;
+  }
+  
+  // Liquid Glass: inner glow
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--nav-glass-glow,
+      radial-gradient(ellipse 80% 50% at 50% 0%,
+        rgba(255,255,255,0.25) 0%,
+        transparent 70%
+      )
+    );
+    z-index: 0;
+    pointer-events: none;
+  }
+  
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+  
+  @include respond-to($bp-sm) {
+    padding: 0.6rem 0.8rem 0.6rem 1rem;
+  }
+}
+
+// --- Brand ---
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: $color-text-primary;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+  flex-shrink: 0;
+  
+  &:hover {
+    color: $color-text-primary;
+  }
+}
+
+.nav-brand-mark {
+  display: flex;
+  align-items: center;
+  color: $color-accent;
+  filter: drop-shadow(0 2px 8px rgba(91, 124, 250, 0.3));
+}
+
+.nav-brand-text {
+  @include respond-to($bp-sm) {
+    font-size: 1rem;
+  }
+}
+
+.nav-brand-accent {
+  @include gradient-text;
+  font-weight: 600;
+}
+
+// --- Nav Links ---
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  position: relative;
+  margin-left: auto;
+  
+    @include respond-to($bp-md) {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.2rem;
+    padding: $space-sm;
+    @include glass($glass-bg-strong, $blur-nav);
+    background: var(--nav-dropdown-bg, rgba(255, 255, 255, 0.97));
+    border-radius: $radius-md;
+    box-shadow: $shadow-lg;
+    transform: translateY(-10px);
+    opacity: 0;
+    pointer-events: none;
+    
+    &.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+      transition: all $dur-med $ease-glass;
+    }
+  }
+}
+
+// ===== Theme Toggle Button =====
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  color: $color-text-secondary;
+  transition: background 0.4s $ease-glass,
+              color 0.4s $ease-glass;
+  flex-shrink: 0;
+  margin-left: 0.25rem;
+
+  &:hover {
+    background: var(--nav-link-hover, rgba(255,255,255,0.35));
+    color: $color-text-primary;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.5s $ease-spring;
+  }
+
+  .sun-icon  { display: none; }
+  .moon-icon { display: block; }
+
+
+  @include respond-to($bp-md) {
+    // Sit left of hamburger button (ordered before .nav-toggle)
+    margin-left: 0;
+    margin-right: 0.25rem;
+  }
+}
+
+[data-theme="dark"] .theme-toggle {
+  .sun-icon  { display: block; }
+  .moon-icon { display: none; }
+}
+
+// ===== Language Dropdown =====
+.lang-dropdown {
+  position: relative;
+  flex-shrink: 0;
+  margin-left: 0.25rem;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.65rem;
+  height: 30px;
+  border: 1px solid var(--glass-border-inner);
+  border-radius: $radius-pill;
+  background: var(--btn-ghost-bg);
+  color: $color-text-secondary;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.4s $ease-glass,
+              color 0.4s $ease-glass,
+              border-color 0.4s $ease-glass;
+  white-space: nowrap;
+
+  svg {
+    transition: transform 0.4s $ease-glass;
+  }
+
+  &:hover {
+    background: var(--btn-ghost-hover-bg);
+    color: $color-text-primary;
+    border-color: var(--glass-border);
+  }
+}
+
+.lang-dropdown.open .lang-btn svg {
+  transform: rotate(180deg);
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem;
+  min-width: 100px;
+  border-radius: 12px;
+  background: var(--glass-bg-strong, rgba(255,255,255,0.92));
+  backdrop-filter: blur(60px) saturate(180%);
+  -webkit-backdrop-filter: blur(60px) saturate(180%);
+  border: 1px solid var(--glass-border, rgba(145,165,255,0.18));
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.4s $ease-glass,
+              transform 0.4s $ease-glass,
+              visibility 0.4s;
+
+  [data-theme="dark"] & {
+    background: var(--glass-bg-strong, rgba(22,28,48,0.92));
+  }
+}
+
+.lang-dropdown.open .lang-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.lang-option {
+  display: block;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: $color-text-secondary;
+  text-decoration: none;
+  transition: background 0.4s $ease-glass,
+              color 0.4s $ease-glass;
+
+  &:hover {
+    background: var(--btn-ghost-hover-bg);
+    color: $color-text-primary;
+  }
+
+  &.active {
+    color: $color-accent;
+    font-weight: 600;
+    background: var(--nav-link-hover, rgba(255,255,255,0.35));
+  }
+
+  [data-theme="dark"] & {
+    color: var(--text-muted, #6a6a8a);
+
+    &:hover {
+      color: var(--text-primary, #e8e8f0);
+    }
+
+    &.active {
+      color: var(--accent, #7ea8ff);
+    }
+  }
+}
+
+@include respond-to($bp-md) {
+  .lang-dropdown {
+    margin-left: 0;
+    margin-right: 0.25rem;
+  }
+  .lang-btn {
+    height: 28px;
+    font-size: 0.72rem;
+  }
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: $radius-pill;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: $color-text-secondary;
+  transition: color 0.4s $ease-glass,
+              font-weight 0.4s $ease-glass;
+  white-space: nowrap;
+  position: relative;
+  z-index: 1;
+  
+  &:hover {
+    color: $color-text-primary;
+    background: var(--nav-link-hover, rgba(255, 255, 255, 0.35));
+  }
+  
+  &.active {
+    color: $color-accent;
+    font-weight: 600;
+    background: transparent;
+  }
+  
+  svg {
+    flex-shrink: 0;
+  }
+  
+  @include respond-to($bp-md) {
+    padding: 0.75rem 1rem;
+    border-radius: $radius-sm;
+    justify-content: center;
+  }
+}
+
+.nav-link-github {
+  background: var(--btn-ghost-bg, rgba(30, 30, 60, 0.06));
+  border: 1px solid var(--btn-ghost-border, rgba(30, 30, 60, 0.08));
+  
+  &:hover {
+    background: var(--btn-ghost-hover-bg, rgba(30, 30, 60, 0.1));
+  }
+}
+
+// --- Mobile Toggle ---
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: $radius-sm;
+  cursor: pointer;
+  padding: 0 10px;
+  transition: all $dur-fast $ease-glass;
+  
+  span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: $color-text-primary;
+    border-radius: 2px;
+    transition: all $dur-fast $ease-glass;
+  }
+  
+  @include respond-to($bp-md) {
+    display: flex;
+    margin-left: auto;
+  }
+  
+  &.active span {
+    &:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    &:nth-child(2) {
+      opacity: 0;
+    }
+    &:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+}
+
+// ===== Footer =====
+.site-footer {
+  position: relative;
+  z-index: 1;
+  padding: $space-lg $container-pad $space-xl;
+  margin-top: $space-xl;
+  
+  @include respond-to($bp-sm) {
+    padding: $space-md 1rem $space-lg;
+  }
+}
+
+.footer-glass {
+  @include glass($glass-bg, $blur-strong);
+  border-radius: $radius-xl;
+  max-width: $container-max;
+  margin: 0 auto;
+  padding: $space-xl;
+  transition: background 0.4s $ease-glass;
+  
+  @include respond-to($bp-sm) {
+    padding: $space-md;
+    border-radius: $radius-lg;
+  }
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: $space-lg;
+  margin-bottom: $space-lg;
+  
+  @include respond-to($bp-lg) {
+    grid-template-columns: 1fr 1fr;
+    gap: $space-md;
+  }
+  
+  @include respond-to($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footer-brand {
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: $color-text-primary;
+    margin-bottom: $space-sm;
+    
+    svg {
+      color: $color-accent;
+    }
+  }
+  
+  .footer-desc {
+    font-size: 0.9rem;
+    color: $color-text-muted;
+    line-height: 1.6;
+    max-width: 320px;
+  }
+}
+
+.footer-col {
+  h4 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $color-text-muted;
+    margin-bottom: $space-sm;
+  }
+  
+  ul li {
+    margin-bottom: 0.5rem;
+    
+    a {
+      font-size: 0.9rem;
+      color: $color-text-secondary;
+      
+      &:hover {
+        color: $color-accent;
+      }
+    }
+  }
+}
+
+.footer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.footer-tag {
+  font-size: 0.8rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: $radius-pill;
+  background: var(--tag-accent-bg, rgba(91, 124, 250, 0.1));
+  color: $color-accent;
+  font-weight: 500;
+}
+
+.footer-bottom {
+  padding-top: $space-md;
+  border-top: 1px solid var(--footer-border, $glass-border-inner);
+  text-align: center;
+  
+  p {
+    font-size: 0.85rem;
+    color: $color-text-muted;
+    margin: 0;
+  }
+
+  .footer-attribution {
+    font-size: 0.78rem;
+    opacity: 0.7;
+    margin-top: 2px;
+  }
+}
+
+// ===== Buttons =====
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: $radius-pill;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all $dur-med $ease-glass;
+  text-decoration: none;
+  white-space: nowrap;
+  
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.btn-primary {
+  background: $grad-accent;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(91, 124, 250, 0.35);
+  
+  &:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(91, 124, 250, 0.45);
+  }
+}
+
+.btn-glass {
+  @include glass($glass-bg-strong, $blur-std);
+  color: $color-text-primary;
+  
+  &:hover {
+    color: $color-text-primary;
+    @include glass-hover;
+  }
+}
+
+.btn-lg {
+  padding: 1rem 2.25rem;
+  font-size: 1.1rem;
+}
+
+// ===== Cards =====
+.glass-card {
+  @include glass-card;
+  padding: $space-lg;
+  
+  @include respond-to($bp-sm) {
+    padding: $space-md;
+  }
+}
+
+// ===== Badges =====
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: $radius-pill;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--badge-bg-blue, rgba(91, 124, 250, 0.12));
+  color: $color-accent;
+  
+  &.badge-purple {
+    background: var(--badge-bg-purple, rgba(157, 91, 250, 0.12));
+    color: $color-accent-2;
+  }
+  
+  &.badge-pink {
+    background: var(--badge-bg-pink, rgba(250, 91, 157, 0.12));
+    color: $color-accent-3;
+  }
+  
+  &.badge-warm {
+    background: var(--badge-bg-warm, rgba(250, 142, 91, 0.12));
+    color: $color-accent-warm;
+  }
+}
+
+// ===== Tech Pill =====
+.tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: $radius-pill;
+  background: var(--tech-pill-bg, rgba(255, 255, 255, 0.4));
+  border: 1px solid var(--tech-pill-border, $glass-border-inner);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: $color-text-secondary;
+  transition: background 0.4s $ease-glass,
+              border-color 0.4s $ease-glass,
+              color 0.4s $ease-glass,
+              box-shadow 0.4s $ease-glass,
+              transform $dur-fast $ease-glass;
+  
+  &:hover {
+    background: var(--tech-pill-hover-bg, rgba(255, 255, 255, 0.65));
+    color: $color-text-primary;
+    transform: translateY(-1px);
+  }
+  
+  .tech-version {
+    color: $color-text-muted;
+    font-size: 0.8rem;
+  }
+}

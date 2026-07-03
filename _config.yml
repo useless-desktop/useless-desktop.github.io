@@ -1,0 +1,102 @@
+# Site settings
+title: Useless Desktop Studio
+description: >-
+  跨平台桌面客户端软件套件，基于 C++ 与 Qt 构建。
+  统一基础 UI 库，覆盖播放、下载、设计等专业场景。
+tagline: Desktop client suite powered by C++ & Qt
+url: "https://useless-desktop.github.io"
+baseurl: ""
+
+# Repository
+repository: useless-desktop/useless-desktop.github.io
+github:
+  repo_url: "https://github.com/useless-desktop/useless-desktop.github.io"
+  org_url: "https://github.com/useless-desktop"
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-polyglot
+
+# Polyglot — multilingual
+languages: ["zh", "en"]
+default_lang: "zh"
+parallel_localization: false
+lang_from_path: true
+exclude_from_localization: ["assets/images", "assets/css", "assets/js"]
+
+# Permalink
+permalink: pretty
+
+# Exclude (Windows reserved device names, temp files)
+exclude:
+  - nul
+  - "*.log"
+  - ".gitignore"
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: page
+
+# Navigation — bilingual
+navigation_zh:
+  - title: 首页
+    url: /
+  - title: 产品
+    url: /products/
+  - title: 文档
+    url: /docs/
+  - title: 关于
+    url: /about/
+
+navigation_en:
+  - title: Home
+    url: /
+  - title: Products
+    url: /products/
+  - title: Docs
+    url: /docs/
+  - title: About
+    url: /about/
+
+# Collections — data-driven content, one file = one entry
+collections:
+  products:
+    output: false
+  docs:
+    output: false
+
+# Tech stack
+tech_stack:
+  - name: C++
+    version: "23"
+    icon: code
+  - name: Qt
+    version: "6.x"
+    icon: layers
+  - name: CMake
+    version: "3.20+"
+    icon: terminal
+
+# Exclude
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - .sass-cache
+  - .jekyll-cache
+  - gemfiles
+  - README.md

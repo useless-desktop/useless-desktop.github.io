@@ -1,0 +1,56 @@
+<footer class="site-footer">
+  <div class="footer-glass">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="{{ '/' | relative_url }}" class="footer-logo">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="10" height="10" rx="2.5" fill="currentColor" opacity="0.9"/>
+            <rect x="15" y="3" width="10" height="10" rx="2.5" fill="currentColor" opacity="0.6"/>
+            <rect x="3" y="15" width="10" height="10" rx="2.5" fill="currentColor" opacity="0.6"/>
+            <rect x="15" y="15" width="10" height="10" rx="2.5" fill="currentColor" opacity="0.9"/>
+          </svg>
+          <span>Useless Desktop Studio</span>
+        </a>
+        <p class="footer-desc">{{ site.data.i18n[site.active_lang].site_description }}</p>
+      </div>
+
+      {% assign nav = site.navigation_zh %}
+      {% if site.active_lang == 'en' %}
+        {% assign nav = site.navigation_en %}
+      {% endif %}
+
+      <div class="footer-col">
+        <h4 class="footer-heading">{{ site.data.i18n[site.active_lang].footer_nav }}</h4>
+        <ul>
+          {% for item in nav %}
+          <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">{{ site.data.i18n[site.active_lang].footer_resources }}</h4>
+        <ul>
+          <li><a href="{{ site.github.repo_url }}" target="_blank" rel="noopener">{{ site.data.i18n[site.active_lang].footer_github_repo }}</a></li>
+          <li><a href="{{ site.github.org_url }}" target="_blank" rel="noopener">{{ site.data.i18n[site.active_lang].footer_org_page }}</a></li>
+          <li><a href="{{ site.github.repo_url }}/issues" target="_blank" rel="noopener">{{ site.data.i18n[site.active_lang].footer_issues }}</a></li>
+          <li><a href="{{ site.github.repo_url }}/releases" target="_blank" rel="noopener">{{ site.data.i18n[site.active_lang].footer_releases }}</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">{{ site.data.i18n[site.active_lang].footer_tech_stack }}</h4>
+        <div class="footer-tags">
+          {% for tech in site.tech_stack %}
+          <span class="footer-tag">{{ tech.name }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ 'now' | date: "%Y" }} {{ site.data.i18n[site.active_lang].footer_copyright }}.</p>
+      <p class="footer-attribution">{{ site.data.i18n[site.active_lang].footer_attribution }}</p>
+    </div>
+  </div>
+</footer>

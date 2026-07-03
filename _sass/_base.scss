@@ -1,0 +1,174 @@
+// ============================================
+// Base — Reset & Typography
+// ============================================
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 100px;
+}
+
+body {
+  font-family: $font-sans;
+  font-size: 16px;
+  line-height: 1.65;
+  color: $color-text-primary;
+  background: $color-bg-base;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  transition: background 0.4s $ease-glass, color 0.4s $ease-glass;
+}
+
+// --- Typography ---
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: $color-text-primary;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
+h3 { font-size: clamp(1.3rem, 2.5vw, 1.75rem); }
+h4 { font-size: 1.2rem; }
+
+p {
+  color: $color-text-secondary;
+  line-height: 1.75;
+}
+
+a {
+  color: $color-accent;
+  text-decoration: none;
+  transition: color $dur-fast $ease-glass;
+  
+  &:hover {
+    color: $color-accent-2;
+  }
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+code {
+  font-family: $font-mono;
+  font-size: 0.875em;
+  background: var(--code-bg, rgba(91, 124, 250, 0.1));
+  padding: 0.15em 0.4em;
+  border-radius: $radius-xs;
+  color: $color-accent;
+}
+
+pre {
+  code {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+  }
+}
+
+::selection {
+  background: var(--selection-bg, rgba(91, 124, 250, 0.25));
+  color: $color-text-primary;
+}
+
+// --- Scrollbar ---
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb, rgba(91, 124, 250, 0.3));
+  border-radius: $radius-pill;
+  
+  &:hover {
+    background: var(--scrollbar-thumb-hover, rgba(91, 124, 250, 0.5));
+  }
+}
+
+// --- Focus ---
+:focus-visible {
+  outline: 2px solid $color-accent;
+  outline-offset: 3px;
+  border-radius: $radius-xs;
+}
+
+// --- Reveal Animation ---
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s $ease-glass, transform 0.6s $ease-glass;
+  
+  &.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// --- Page Transition (Liquid Glass entrance) ---
+.main-content {
+  animation: page-enter 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+  
+  > * {
+    animation: content-rise 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes content-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  
+  .main-content {
+    animation: none;
+    
+    > * {
+      animation: none;
+    }
+  }
+}

@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{% assign t = site.data.i18n[site.active_lang] %}
+<div class="page-wrapper">
+  {% if page.title_key or page.title %}
+  <div class="page-header glass">
+    <h1 class="page-title">{% if page.title_key %}{{ t[page.title_key] }}{% else %}{{ page.title }}{% endif %}</h1>
+    {% if page.subtitle_key %}<p class="page-subtitle">{{ t[page.subtitle_key] }}</p>{% elsif page.subtitle %}<p class="page-subtitle">{{ page.subtitle }}</p>{% endif %}
+  </div>
+  {% endif %}
+  <div class="page-body">
+    {{ content }}
+  </div>
+</div>

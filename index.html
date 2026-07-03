@@ -1,0 +1,197 @@
+---
+layout: home
+title_key: "home_title"
+---
+
+{% assign t = site.data.i18n[site.active_lang] %}
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge" data-reveal>
+      <span class="hero-badge-dot"></span>
+      <span>{{ t.hero_badge }}</span>
+    </div>
+    <h1 class="hero-title" data-reveal>
+      <span class="hero-title-gradient">{{ t.hero_title }}</span>
+    </h1>
+    <p class="hero-subtitle" data-reveal>
+      {{ t.hero_subtitle }}
+    </p>
+    <div class="hero-actions" data-reveal>
+      <a href="{{ '/products/' | relative_url }}" class="btn btn-primary btn-lg">
+        {% include icon.html name="package" size=20 %}
+        <span>{{ t.hero_browse_products }}</span>
+      </a>
+      <a href="{{ site.github.repo_url }}" class="btn btn-glass btn-lg" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+        <span>{{ t.hero_github }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Stats ===== -->
+<section class="section-tight">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card" data-reveal>
+        <div class="stat-value">{{ site.products | size }}</div>
+        <div class="stat-label">{{ t.stat_products }}</div>
+      </div>
+      <div class="stat-card" data-reveal>
+        <div class="stat-value">3</div>
+        <div class="stat-label">{{ t.stat_platforms }}</div>
+      </div>
+      <div class="stat-card" data-reveal>
+        <div class="stat-value">C++</div>
+        <div class="stat-label">{{ t.stat_language }}</div>
+      </div>
+      <div class="stat-card" data-reveal>
+        <div class="stat-value">Qt6</div>
+        <div class="stat-label">{{ t.stat_ui_framework }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Tech Stack ===== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <h2>{{ t.section_tech_stack }}</h2>
+      <p class="section-subtitle">{{ t.section_tech_stack_sub }}</p>
+    </div>
+    <div class="tech-stack-row" data-reveal>
+      {% for tech in site.tech_stack %}
+      <div class="tech-pill">
+        {% include icon.html name=tech.icon size=18 %}
+        <span>{{ tech.name }}</span>
+        {% if tech.version != "-" %}
+        <span class="tech-version">{{ tech.version }}</span>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===== Philosophy ===== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <h2>{{ t.section_philosophy }}</h2>
+      <p class="section-subtitle">{{ t.section_philosophy_sub }}</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="philosophy-card" data-reveal>
+        <div class="philosophy-icon">
+          {% include icon.html name="layers" size=28 %}
+        </div>
+        <h3>{{ t.phil_unified_title }}</h3>
+        <p>{{ t.phil_unified_desc }}</p>
+      </div>
+      <div class="philosophy-card" data-reveal>
+        <div class="philosophy-icon icon-purple">
+          {% include icon.html name="cpu" size=28 %}
+        </div>
+        <h3>{{ t.phil_perf_title }}</h3>
+        <p>{{ t.phil_perf_desc }}</p>
+      </div>
+      <div class="philosophy-card" data-reveal>
+        <div class="philosophy-icon icon-pink">
+          {% include icon.html name="globe" size=28 %}
+        </div>
+        <h3>{{ t.phil_cross_title }}</h3>
+        <p>{{ t.phil_cross_desc }}</p>
+      </div>
+      <div class="philosophy-card" data-reveal>
+        <div class="philosophy-icon icon-warm">
+          {% include icon.html name="sparkles" size=28 %}
+        </div>
+        <h3>{{ t.phil_material_title }}</h3>
+        <p>{{ t.phil_material_desc }}</p>
+      </div>
+      <div class="philosophy-card" data-reveal>
+        <div class="philosophy-icon">
+          {% include icon.html name="git-branch" size=28 %}
+        </div>
+        <h3>{{ t.phil_modular_title }}</h3>
+        <p>{{ t.phil_modular_desc }}</p>
+      </div>
+      <div class="philosophy-card" data-reveal>
+        <div class="philosophy-icon icon-purple">
+          {% include icon.html name="rocket" size=28 %}
+        </div>
+        <h3>{{ t.phil_future_title }}</h3>
+        <p>{{ t.phil_future_desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Featured Products ===== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <h2>{{ t.section_products }}</h2>
+      <p class="section-subtitle">{{ t.section_products_sub }}</p>
+    </div>
+    <div class="grid grid-3">
+      {% assign sorted_products = site.products | sort: "order" %}
+      {% for product in sorted_products %}
+      <div class="product-card" data-reveal>
+        <div class="product-card-header">
+          <div class="product-icon
+            {% case forloop.index0 %}
+            {% when 1 %}icon-purple
+            {% when 2 %}icon-pink
+            {% when 3 %}icon-warm
+            {% when 4 %}icon-cyan
+            {% endcase %}">
+            {% include icon.html name=product.icon size=26 %}
+          </div>
+          <div class="product-meta">
+            <h3>{{ product.name }}</h3>
+            <p class="product-tagline">{{ product.tagline }}</p>
+          </div>
+        </div>
+        <p class="product-desc">{{ product.description }}</p>
+        <div class="product-tech">
+          {% for tech_item in product.tech %}
+          <span class="product-tech-tag">{{ tech_item }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div style="text-align: center; margin-top: 2.5rem;" data-reveal>
+      <a href="{{ '/products/' | relative_url }}" class="btn btn-glass btn-lg">
+        <span>{{ t.view_all_products }}</span>
+        {% include icon.html name="arrow-right" size=20 %}
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-card" data-reveal>
+      <h2>{{ t.cta_home_title }}</h2>
+      <p>{{ t.cta_home_desc }}</p>
+      <div class="hero-actions">
+        <a href="{{ '/docs/' | relative_url }}" class="btn btn-primary btn-lg">
+          {% include icon.html name="book" size=20 %}
+          <span>{{ t.cta_read_docs }}</span>
+        </a>
+        <a href="{{ '/about/' | relative_url }}" class="btn btn-glass btn-lg">
+          {% include icon.html name="rocket" size=20 %}
+          <span>{{ t.cta_vision }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

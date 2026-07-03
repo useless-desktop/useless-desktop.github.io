@@ -1,0 +1,179 @@
+// ============================================
+// Layout — Container & Sections
+// ============================================
+
+.container {
+  width: 100%;
+  max-width: $container-max;
+  margin: 0 auto;
+  padding: 0 $container-pad;
+  
+  @include respond-to($bp-sm) {
+    padding: 0 1rem;
+  }
+}
+
+.main-content {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 200px);
+}
+
+// --- Section ---
+.section {
+  padding: $space-xl 0;
+  
+  @include respond-to($bp-sm) {
+    padding: $space-lg 0;
+  }
+}
+
+.section-tight {
+  padding: $space-lg 0;
+}
+
+// --- Section Header ---
+.section-header {
+  text-align: center;
+  margin-bottom: $space-lg;
+  
+  h2 {
+    margin-bottom: $space-xs;
+  }
+  
+  .section-subtitle {
+    font-size: 1.1rem;
+    color: $color-text-muted;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+// --- Glass Panel ---
+.glass {
+  @include glass;
+  border-radius: $radius-lg;
+  transition: background 0.4s $ease-glass;
+}
+
+// --- Grid ---
+.grid {
+  display: grid;
+  gap: $space-md;
+}
+
+.grid-2 {
+  @extend .grid;
+  grid-template-columns: repeat(2, 1fr);
+  
+  @include respond-to($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grid-3 {
+  @extend .grid;
+  grid-template-columns: repeat(3, 1fr);
+  
+  @include respond-to($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @include respond-to($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grid-4 {
+  @extend .grid;
+  grid-template-columns: repeat(4, 1fr);
+  
+  @include respond-to($bp-lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @include respond-to($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// --- Page Wrapper (for sub-pages) ---
+.page-wrapper {
+  max-width: $container-max;
+  margin: 0 auto;
+  padding: $space-xl $container-pad;
+  
+  @include respond-to($bp-sm) {
+    padding: $space-lg 1rem;
+  }
+}
+
+.page-header {
+  @include glass;
+  border-radius: $radius-lg;
+  padding: $space-lg $space-xl;
+  margin-bottom: $space-lg;
+  text-align: center;
+  transition: background 0.4s $ease-glass;
+  
+  .page-title {
+    margin-bottom: $space-xs;
+  }
+  
+  .page-subtitle {
+    font-size: 1.1rem;
+    color: $color-text-muted;
+    margin: 0;
+  }
+}
+
+.page-body {
+  @include glass($glass-bg-subtle, $blur-light);
+  border-radius: $radius-lg;
+  padding: $space-xl;
+  transition: background 0.4s $ease-glass;
+  
+  @include respond-to($bp-sm) {
+    padding: $space-md;
+  }
+  
+  h2 {
+    margin-top: $space-lg;
+    margin-bottom: $space-sm;
+    
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+  
+  h3 {
+    margin-top: $space-md;
+    margin-bottom: $space-sm;
+  }
+  
+  p {
+    margin-bottom: $space-sm;
+  }
+  
+  ul {
+    margin-bottom: $space-sm;
+    padding-left: 0;
+    
+    li {
+      padding: $space-xs 0 $space-xs $space-lg;
+      position: relative;
+      color: $color-text-secondary;
+      
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.85em;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: $grad-accent;
+      }
+    }
+  }
+}

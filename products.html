@@ -1,0 +1,58 @@
+---
+layout: page
+title_key: "products_title"
+subtitle_key: "products_subtitle"
+permalink: /products/
+---
+
+{% assign t = site.data.i18n[site.active_lang] %}
+{% assign sorted_products = site.products | sort: "order" %}
+
+<div class="products-list">
+  {% for product in sorted_products %}
+  {% assign icon_class = "" %}
+  {% case forloop.index0 %}
+  {% when 1 %}{% assign icon_class = "icon-purple" %}
+  {% when 2 %}{% assign icon_class = "icon-pink" %}
+  {% when 3 %}{% assign icon_class = "icon-warm" %}
+  {% when 4 %}{% assign icon_class = "icon-cyan" %}
+  {% endcase %}
+
+  <div class="product-detail-card" data-reveal>
+    <div class="product-detail-header">
+      <div class="product-icon {{ icon_class }}">
+        {% include icon.html name=product.icon size=28 %}
+      </div>
+      <div class="product-detail-meta">
+        <span class="product-category">{{ product.category }}</span>
+        <h3>{{ product.name }}</h3>
+        <p class="product-tagline">{{ product.tagline }}</p>
+      </div>
+    </div>
+
+    <div class="product-detail-body">
+      <div class="product-detail-left">
+        <div class="screenshot-placeholder">
+          {% include icon.html name="image" size=48 %}
+          <span class="screenshot-text">{{ product.name }} {{ t.products_screenshot }}</span>
+        </div>
+        <p class="product-desc">{{ product.description }}</p>
+        <div class="product-tech">
+          {% for tech_item in product.tech %}
+          <span class="product-tech-tag">{{ tech_item }}</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="product-detail-right">
+        <h4>{{ t.products_features }}</h4>
+        <ul class="product-features">
+          {% for feature in product.features %}
+          <li>{{ feature }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>

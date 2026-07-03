@@ -1,0 +1,143 @@
+---
+layout: page
+title_key: "about_title"
+subtitle_key: "about_subtitle"
+permalink: /about/
+---
+
+{% assign t = site.data.i18n[site.active_lang] %}
+
+<!-- ===== Vision ===== -->
+<div class="vision-card" data-reveal>
+  <div class="vision-icon">
+    {% include icon.html name="rocket" size=36 %}
+  </div>
+  <h2>{{ t.about_vision_title }}</h2>
+  <p>{{ t.about_vision_desc }}</p>
+</div>
+
+<!-- ===== Core Values ===== -->
+<h2>{{ t.about_values_title }}</h2>
+<div class="grid grid-3">
+  <div class="philosophy-card" data-reveal>
+    <div class="philosophy-icon">
+      {% include icon.html name="zap" size=28 %}
+    </div>
+    <h3>{{ t.about_value_perf_title }}</h3>
+    <p>{{ t.about_value_perf_desc }}</p>
+  </div>
+  <div class="philosophy-card" data-reveal>
+    <div class="philosophy-icon icon-purple">
+      {% include icon.html name="shield" size=28 %}
+    </div>
+    <h3>{{ t.about_value_stable_title }}</h3>
+    <p>{{ t.about_value_stable_desc }}</p>
+  </div>
+  <div class="philosophy-card" data-reveal>
+    <div class="philosophy-icon icon-pink">
+      {% include icon.html name="heart" size=28 %}
+    </div>
+    <h3>{{ t.about_value_oss_title }}</h3>
+    <p>{{ t.about_value_oss_desc }}</p>
+  </div>
+</div>
+
+<!-- ===== Timeline ===== -->
+<h2>{{ t.about_timeline_title }}</h2>
+<div class="timeline" data-reveal>
+  <div class="timeline-item done">
+    <div class="timeline-phase">{{ t.about_timeline_phase1_title }}</div>
+    <h4>{{ t.about_timeline_phase1_heading }}</h4>
+    <p>{{ t.about_timeline_phase1_desc }}</p>
+  </div>
+  <div class="timeline-item done">
+    <div class="timeline-phase">{{ t.about_timeline_phase2_title }}</div>
+    <h4>{{ t.about_timeline_phase2_heading }}</h4>
+    <p>{{ t.about_timeline_phase2_desc }}</p>
+  </div>
+  <div class="timeline-item done">
+    <div class="timeline-phase">{{ t.about_timeline_phase3_title }}</div>
+    <h4>{{ t.about_timeline_phase3_heading }}</h4>
+    <p>{{ t.about_timeline_phase3_desc }}</p>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-phase">{{ t.about_timeline_phase4_title }}</div>
+    <h4>{{ t.about_timeline_phase4_heading }}</h4>
+    <p>{{ t.about_timeline_phase4_desc }}</p>
+  </div>
+  <div class="timeline-item future">
+    <div class="timeline-phase">{{ t.about_timeline_phase5_title }}</div>
+    <h4>{{ t.about_timeline_phase5_heading }}</h4>
+    <p>{{ t.about_timeline_phase5_desc }}</p>
+  </div>
+</div>
+
+<!-- ===== Roadmap ===== -->
+<h2>{{ t.about_roadmap_title }}</h2>
+<div class="roadmap-grid">
+  <div class="roadmap-card" data-reveal>
+    <span class="roadmap-status status-done">{{ t.about_roadmap_done }}</span>
+    <h4>{{ t.about_roadmap_cross_base }}</h4>
+    <p>{{ t.about_roadmap_cross_base_desc }}</p>
+  </div>
+  <div class="roadmap-card" data-reveal>
+    <span class="roadmap-status status-done">{{ t.about_roadmap_done }}</span>
+    <h4>{{ t.about_roadmap_material_ui }}</h4>
+    <p>{{ t.about_roadmap_material_ui_desc }}</p>
+  </div>
+  <div class="roadmap-card" data-reveal>
+    <span class="roadmap-status status-done">{{ t.about_roadmap_done }}</span>
+    <h4>{{ t.about_roadmap_video_v1 }}</h4>
+    <p>{{ t.about_roadmap_video_v1_desc }}</p>
+  </div>
+  <div class="roadmap-card" data-reveal>
+    <span class="roadmap-status status-active">{{ t.about_roadmap_active }}</span>
+    <h4>{{ t.about_roadmap_dl_v1 }}</h4>
+    <p>{{ t.about_roadmap_dl_v1_desc }}</p>
+  </div>
+  <div class="roadmap-card" data-reveal>
+    <span class="roadmap-status status-active">{{ t.about_roadmap_active }}</span>
+    <h4>{{ t.about_roadmap_docs }}</h4>
+    <p>{{ t.about_roadmap_docs_desc }}</p>
+  </div>
+  <div class="roadmap-card" data-reveal>
+    <span class="roadmap-status status-planned">{{ t.about_roadmap_planned }}</span>
+    <h4>{{ t.about_roadmap_design }}</h4>
+    <p>{{ t.about_roadmap_design_desc }}</p>
+  </div>
+  <div class="roadmap-card" data-reveal>
+    <span class="roadmap-status status-planned">{{ t.about_roadmap_planned }}</span>
+    <h4>{{ t.about_roadmap_plugin }}</h4>
+    <p>{{ t.about_roadmap_plugin_desc }}</p>
+  </div>
+  <div class="roadmap-card" data-reveal>
+    <span class="roadmap-status status-planned">{{ t.about_roadmap_planned }}</span>
+    <h4>{{ t.about_roadmap_cloud }}</h4>
+    <p>{{ t.about_roadmap_cloud_desc }}</p>
+  </div>
+  <div class="roadmap-card" data-reveal>
+    <span class="roadmap-status status-planned">{{ t.about_roadmap_planned }}</span>
+    <h4>{{ t.about_roadmap_mobile }}</h4>
+    <p>{{ t.about_roadmap_mobile_desc }}</p>
+  </div>
+</div>
+
+<!-- ===== CTA ===== -->
+<div class="cta-section">
+  <div class="cta-card" data-reveal>
+    <h2>{{ t.about_cta_title }}</h2>
+    <p>{{ t.about_cta_desc }}</p>
+    <div class="hero-actions">
+      <a href="{{ site.github.repo_url }}" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+        <span>{{ t.about_cta_github }}</span>
+      </a>
+      <a href="{{ '/products/' | relative_url }}" class="btn btn-glass btn-lg">
+        {% include icon.html name="package" size=20 %}
+        <span>{{ t.about_cta_products }}</span>
+      </a>
+    </div>
+  </div>
+</div>

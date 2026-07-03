@@ -1,0 +1,316 @@
+# ============================================
+# Multi-language UI strings
+# Reference in templates: {{ site.data.i18n[site.active_lang].key }}
+# ============================================
+
+zh:
+  # Page titles (for <title> tag & page header)
+  home_title: "首页"
+
+  # Header
+  nav_toggle: "切换导航"
+  theme_toggle: "切换深色/浅色模式"
+
+  # Footer
+  footer_nav: "导航"
+  footer_resources: "资源"
+  footer_tech_stack: "技术栈"
+  footer_github_repo: "GitHub 仓库"
+  footer_org_page: "组织主页"
+  footer_issues: "问题反馈"
+  footer_releases: "版本发布"
+  footer_copyright: "Useless Desktop Studio"
+  footer_attribution: "此项目由 AI 生成"
+
+  # Language switcher
+  lang_switcher: "English"
+
+  # Home — Hero
+  hero_badge: "跨平台桌面客户端软件套件"
+  hero_title: "Useless Desktop Studio"
+  hero_subtitle: "基于 C++ 与 Qt 构建的桌面客户端套件，统一基础 UI 库，<br class='hide-mobile'>覆盖播放、下载、设计等专业场景。"
+  hero_browse_products: "浏览产品"
+  hero_github: "GitHub"
+
+  # Home — Stats
+  stat_products: "产品组件"
+  stat_platforms: "桌面平台"
+  stat_language: "核心语言"
+  stat_ui_framework: "UI 框架"
+
+  # Home — Sections
+  section_tech_stack: "技术栈"
+  section_tech_stack_sub: "精选现代化技术方案，追求性能与开发效率的最佳平衡"
+  section_philosophy: "核心理念"
+  section_philosophy_sub: "统一架构，模块化设计，面向未来的桌面软件生态"
+  section_products: "产品矩阵"
+  section_products_sub: "从底层基础库到上层客户端应用，全栈自研"
+  view_all_products: "查看全部产品详情"
+
+  # Home — Philosophy cards
+  phil_unified_title: "统一基础架构"
+  phil_unified_desc: "所有产品共享同一套基础库与 UI 组件库，确保一致的用户体验和高效的开发流程。一次构建，多处复用。"
+  phil_perf_title: "C++ 性能核心"
+  phil_perf_desc: "以现代 C++ 为核心，充分发挥原生性能优势。模板算法库与基础设施层为上层应用提供坚实底座。"
+  phil_cross_title: "跨平台覆盖"
+  phil_cross_desc: "基于 Qt6 框架，一套代码同时支持 Windows、macOS、Linux 三大桌面平台，原生体验无缝衔接。"
+  phil_material_title: "Material Design"
+  phil_material_desc: "自研 Qt Material Design 组件库，遵循 Google 最新设计规范，提供流畅动画与现代视觉风格。"
+  phil_modular_title: "模块化解耦"
+  phil_modular_desc: "各产品独立但可组合，基础库、算法库、UI 库层层递进，客户端应用按需集成，灵活扩展。"
+  phil_future_title: "面向未来"
+  phil_future_desc: "从播放器、下载工具起步，未来将扩展至设计类专业软件客户端，构建完整的桌面应用生态。"
+
+  # Home — CTA
+  cta_home_title: "开始探索 Useless Desktop Studio"
+  cta_home_desc: "查看完整开发文档，了解各组件的设计思路与技术细节。"
+  cta_read_docs: "阅读文档"
+  cta_vision: "项目愿景"
+
+  # Products page
+  products_title: "产品矩阵"
+  products_subtitle: "从底层基础库到上层客户端应用，全栈自研，模块化组合"
+  products_features: "核心特性"
+  products_screenshot: "界面截图"
+
+  # Docs page
+  docs_title: "开发文档"
+  docs_subtitle: "各库及客户端的简要说明、技术参考与资源链接"
+  docs_arch_title: "架构总览"
+  docs_arch_desc: "Useless Desktop Studio 采用分层架构设计，从底层基础设施到上层客户端应用，各层之间通过清晰的接口解耦。下方图表展示了各组件之间的依赖关系与数据流向。"
+  docs_arch_app_layer: "客户端应用层"
+  docs_arch_ui_layer: "UI 框架层"
+  docs_arch_base_layer: "基础设施层"
+  docs_components_title: "组件文档"
+  docs_quickstart_title: "快速开始"
+  docs_qs_clone_title: "克隆仓库"
+  docs_qs_clone_desc: "从 GitHub 获取项目源代码。"
+  docs_qs_deps_title: "安装依赖"
+  docs_qs_deps_desc: "确保已安装 C++17 兼容编译器、Qt6 与 CMake 3.20+。"
+  docs_qs_build_title: "构建项目"
+  docs_qs_build_desc: "使用 CMake 配置并编译所需组件。"
+
+  # About page
+  about_title: "关于项目"
+  about_subtitle: "了解 Useless Desktop Studio 的愿景、规划与技术哲学"
+  about_vision_title: "项目愿景"
+  about_vision_desc: "Useless Desktop Studio 致力于构建一套高质量的跨平台桌面客户端软件套件。我们相信，优秀的桌面软件应当兼具原生性能、一致体验与现代化设计。通过统一的底层架构与自研 UI 组件库，我们将从播放器、下载工具等实用工具起步，逐步扩展至设计类专业软件领域，最终形成完整的桌面应用生态。"
+  about_values_title: "核心价值"
+  about_value_perf_title: "极致性能"
+  about_value_perf_desc: "以 C++ 为核心，充分榨取硬件性能。从底层算法到上层渲染，每个环节都经过深度优化。"
+  about_value_stable_title: "稳定可靠"
+  about_value_stable_desc: "严格的测试覆盖与代码审查流程，确保每个发布版本的质量。模块化设计让问题隔离更加精准。"
+  about_value_oss_title: "开源开放"
+  about_value_oss_desc: "所有代码开源在 GitHub，欢迎社区参与。清晰的架构文档让贡献者快速上手。"
+  about_timeline_title: "发展历程"
+  about_timeline_phase1_title: "阶段一"
+  about_timeline_phase1_heading: "基础设施搭建"
+  about_timeline_phase1_desc: "完成 useless 基础库与 C++ 模板算法库的开发，建立跨平台抽象层、日志系统和事件总线。"
+  about_timeline_phase2_title: "阶段二"
+  about_timeline_phase2_heading: "UI 框架构建"
+  about_timeline_phase2_desc: "基于 Qt 开发 Material Design 组件库，实现完整的组件集、主题系统和动画框架。"
+  about_timeline_phase3_title: "阶段三"
+  about_timeline_phase3_heading: "首批客户端应用"
+  about_timeline_phase3_desc: "发布视频播放器与下载工具（HTTP / 磁力链 / 种子），验证架构可行性。"
+  about_timeline_phase4_title: "阶段四 — 进行中"
+  about_timeline_phase4_heading: "产品打磨与生态完善"
+  about_timeline_phase4_desc: "持续优化现有产品体验，完善开发文档与构建系统，建立 CI/CD 流水线与自动化测试体系。"
+  about_timeline_phase5_title: "阶段五 — 规划中"
+  about_timeline_phase5_heading: "设计类专业软件"
+  about_timeline_phase5_desc: "扩展至设计类专业软件客户端领域，如图像编辑、矢量绘图、UI 设计工具等，构建完整桌面生态。"
+  about_roadmap_title: "后续规划"
+  about_roadmap_done: "已完成"
+  about_roadmap_active: "开发中"
+  about_roadmap_planned: "规划中"
+  about_roadmap_cross_base: "跨平台基础库"
+  about_roadmap_cross_base_desc: "Windows / macOS / Linux 三平台抽象层，统一日志、配置与事件系统。"
+  about_roadmap_material_ui: "Material Design 组件库"
+  about_roadmap_material_ui_desc: "完整 MD3 组件集，动态主题、深色模式与流畅动画。"
+  about_roadmap_video_v1: "视频播放器 v1.0"
+  about_roadmap_video_v1_desc: "4K / HDR 支持，硬件加速解码。"
+  about_roadmap_dl_v1: "下载工具 v1.0"
+  about_roadmap_dl_v1_desc: "HTTP / 磁力链 / BT 种子全协议支持，多线程加速与智能限速。"
+  about_roadmap_docs: "开发文档体系"
+  about_roadmap_docs_desc: "API 参考、架构文档、构建指南、示例代码全覆盖。"
+  about_roadmap_design: "设计类专业客户端"
+  about_roadmap_design_desc: "图像编辑、矢量绘图等设计领域专业软件，拓展产品矩阵。"
+  about_roadmap_plugin: "插件系统"
+  about_roadmap_plugin_desc: "标准化插件接口，支持第三方扩展，构建开发者生态。"
+  about_roadmap_cloud: "云同步与协作"
+  about_roadmap_cloud_desc: "配置云同步、跨设备协作能力，连接桌面与云端。"
+  about_roadmap_mobile: "移动端适配"
+  about_roadmap_mobile_desc: "探索 Qt for Mobile 方案，将部分产品扩展至移动平台。"
+  about_cta_title: "加入我们"
+  about_cta_desc: "Useless Desktop Studio 是一个开源项目，欢迎在 GitHub 上 Star、提 Issue 或贡献代码。"
+  about_cta_github: "访问 GitHub"
+  about_cta_products: "浏览产品"
+
+  # 404 page
+  nf_code: "404"
+  nf_title: "啊哦，页面跑丢了"
+  nf_desc: "您访问的页面不存在，或者可能已经被移到了别处。"
+  nf_home: "回到首页"
+
+  # Categories (for architecture diagram filtering)
+  cat_infra: "基础设施"
+  cat_ui: "UI 框架"
+  cat_app: "客户端应用"
+
+  # SEO defaults
+  site_description: "跨平台桌面客户端软件套件，基于 C++ 与 Qt 构建。统一基础 UI 库，覆盖播放、下载、设计等专业场景。"
+
+en:
+  # Page titles (for <title> tag & page header)
+  home_title: "Home"
+
+  # Header
+  nav_toggle: "Toggle navigation"
+  theme_toggle: "Toggle dark/light mode"
+
+  # Footer
+  footer_nav: "Navigation"
+  footer_resources: "Resources"
+  footer_tech_stack: "Tech Stack"
+  footer_github_repo: "GitHub Repository"
+  footer_org_page: "Organization"
+  footer_issues: "Issues"
+  footer_releases: "Releases"
+  footer_copyright: "Useless Desktop Studio"
+  footer_attribution: "This Project is Generated by AI"
+
+  # Language switcher
+  lang_switcher: "中文"
+
+  # Home — Hero
+  hero_badge: "Cross-Platform Desktop Client Suite"
+  hero_title: "Useless Desktop Studio"
+  hero_subtitle: "A desktop client suite built with C++ & Qt, with a unified base UI library,<br class='hide-mobile'>covering media playback, downloads, design, and more."
+  hero_browse_products: "Browse Products"
+  hero_github: "GitHub"
+
+  # Home — Stats
+  stat_products: "Products"
+  stat_platforms: "Desktop Platforms"
+  stat_language: "Core Language"
+  stat_ui_framework: "UI Framework"
+
+  # Home — Sections
+  section_tech_stack: "Tech Stack"
+  section_tech_stack_sub: "Modern technology choices, balancing performance with developer productivity"
+  section_philosophy: "Philosophy"
+  section_philosophy_sub: "Unified architecture, modular design, a future-proof desktop ecosystem"
+  section_products: "Product Matrix"
+  section_products_sub: "From foundational libraries to full client applications, built in-house"
+  view_all_products: "View All Products"
+
+  # Home — Philosophy cards
+  phil_unified_title: "Unified Architecture"
+  phil_unified_desc: "All products share the same base library and UI component library, ensuring consistent user experience and efficient development. Build once, reuse everywhere."
+  phil_perf_title: "C++ Performance Core"
+  phil_perf_desc: "Powered by modern C++ for maximum native performance. The template algorithm library and infrastructure layer provide a solid foundation for applications."
+  phil_cross_title: "Cross-Platform"
+  phil_cross_desc: "One codebase targets Windows, macOS, and Linux via the Qt6 framework, delivering native experiences on all three major desktop platforms."
+  phil_material_title: "Material Design"
+  phil_material_desc: "A custom Qt Material Design component library following Google's latest design specification, with fluid animations and a modern visual style."
+  phil_modular_title: "Modular Decoupling"
+  phil_modular_desc: "Each product is independent yet composable. Base library, algorithm library, and UI library stack progressively — client apps integrate only what they need."
+  phil_future_title: "Future-Ready"
+  phil_future_desc: "Starting with a media player and download tool, expanding into professional design software to build a complete desktop application ecosystem."
+
+  # Home — CTA
+  cta_home_title: "Explore Useless Desktop Studio"
+  cta_home_desc: "Browse the full documentation to understand the design philosophy and technical details of each component."
+  cta_read_docs: "Read Docs"
+  cta_vision: "Our Vision"
+
+  # Products page
+  products_title: "Product Matrix"
+  products_subtitle: "From foundational libraries to full client applications — built in-house, modularly assembled"
+  products_features: "Key Features"
+  products_screenshot: "Screenshot"
+
+  # Docs page
+  docs_title: "Documentation"
+  docs_subtitle: "Brief overviews, technical references, and resource links for each library and client"
+  docs_arch_title: "Architecture Overview"
+  docs_arch_desc: "Useless Desktop Studio follows a layered architecture, from the infrastructure base to client applications, with clear interfaces decoupling each layer."
+  docs_arch_app_layer: "Client Application Layer"
+  docs_arch_ui_layer: "UI Framework Layer"
+  docs_arch_base_layer: "Infrastructure Layer"
+  docs_components_title: "Component Docs"
+  docs_quickstart_title: "Quick Start"
+  docs_qs_clone_title: "Clone Repository"
+  docs_qs_clone_desc: "Get the project source from GitHub."
+  docs_qs_deps_title: "Install Dependencies"
+  docs_qs_deps_desc: "Ensure a C++17-compatible compiler, Qt6, and CMake 3.20+ are installed."
+  docs_qs_build_title: "Build Project"
+  docs_qs_build_desc: "Configure and compile required components with CMake."
+
+  # About page
+  about_title: "About"
+  about_subtitle: "Vision, roadmap, and technical philosophy of Useless Desktop Studio"
+  about_vision_title: "Vision"
+  about_vision_desc: "Useless Desktop Studio is committed to building a high-quality, cross-platform desktop client suite. We believe great desktop software demands native performance, consistent experience, and modern design. Starting from practical tools like media players and downloaders, we aim to expand into professional design software and ultimately form a complete desktop application ecosystem."
+  about_values_title: "Core Values"
+  about_value_perf_title: "Extreme Performance"
+  about_value_perf_desc: "Powered by C++, squeezing every bit of hardware potential. Deeply optimized at every layer, from algorithms to rendering."
+  about_value_stable_title: "Rock-Solid Reliability"
+  about_value_stable_desc: "Rigorous test coverage and code review ensure quality in every release. Modular design enables precise issue isolation."
+  about_value_oss_title: "Open Source"
+  about_value_oss_desc: "All code is open-source on GitHub — community contributions welcome. Clear architecture docs help contributors get started quickly."
+  about_timeline_title: "Timeline"
+  about_timeline_phase1_title: "Phase 1"
+  about_timeline_phase1_heading: "Infrastructure Setup"
+  about_timeline_phase1_desc: "Completed the useless base library and C++ template algorithm library, establishing cross-platform abstraction, logging, and event bus."
+  about_timeline_phase2_title: "Phase 2"
+  about_timeline_phase2_heading: "UI Framework"
+  about_timeline_phase2_desc: "Built the Material Design component library on Qt, delivering a full component set, theming system, and animation framework."
+  about_timeline_phase3_title: "Phase 3"
+  about_timeline_phase3_heading: "First Client Apps"
+  about_timeline_phase3_desc: "Released the video player and download tool (HTTP / magnet / torrent), validating the architecture."
+  about_timeline_phase4_title: "Phase 4 — In Progress"
+  about_timeline_phase4_heading: "Polish & Ecosystem"
+  about_timeline_phase4_desc: "Continuously refining product experience, improving documentation and build system, establishing CI/CD pipelines and automated testing."
+  about_timeline_phase5_title: "Phase 5 — Planned"
+  about_timeline_phase5_heading: "Professional Design Tools"
+  about_timeline_phase5_desc: "Expanding into professional design software — image editing, vector graphics, UI design tools — building a complete desktop ecosystem."
+  about_roadmap_title: "Roadmap"
+  about_roadmap_done: "Completed"
+  about_roadmap_active: "In Progress"
+  about_roadmap_planned: "Planned"
+  about_roadmap_cross_base: "Cross-Platform Base Library"
+  about_roadmap_cross_base_desc: "Windows / macOS / Linux abstraction layer with unified logging, config, and event system."
+  about_roadmap_material_ui: "Material Design Component Library"
+  about_roadmap_material_ui_desc: "Full MD3 component set, dynamic theming, dark mode, and fluid animations."
+  about_roadmap_video_v1: "Video Player v1.0"
+  about_roadmap_video_v1_desc: "4K / HDR support, hardware-accelerated decoding."
+  about_roadmap_dl_v1: "Download Tool v1.0"
+  about_roadmap_dl_v1_desc: "Full protocol support (HTTP / magnet / torrent), multi-threaded acceleration with smart rate limiting."
+  about_roadmap_docs: "Documentation System"
+  about_roadmap_docs_desc: "Comprehensive API reference, architecture docs, build guides, and example code."
+  about_roadmap_design: "Professional Design Clients"
+  about_roadmap_design_desc: "Image editing, vector graphics, and other professional design tools to expand the product matrix."
+  about_roadmap_plugin: "Plugin System"
+  about_roadmap_plugin_desc: "Standardized plugin interface supporting third-party extensions and developer ecosystem."
+  about_roadmap_cloud: "Cloud Sync & Collaboration"
+  about_roadmap_cloud_desc: "Settings cloud sync and cross-device collaboration, bridging desktop and cloud."
+  about_roadmap_mobile: "Mobile Adaptation"
+  about_roadmap_mobile_desc: "Exploring Qt for Mobile to bring select products to mobile platforms."
+  about_cta_title: "Join Us"
+  about_cta_desc: "Useless Desktop Studio is an open-source project. Star, open issues, or contribute code on GitHub."
+  about_cta_github: "View on GitHub"
+  about_cta_products: "Browse Products"
+
+  # 404 page
+  nf_code: "404"
+  nf_title: "Oops, Page Not Found"
+  nf_desc: "The page you are looking for doesn't exist or may have been moved elsewhere."
+  nf_home: "Back to Home"
+
+  # Categories (for architecture diagram filtering)
+  cat_infra: "Infrastructure"
+  cat_ui: "UI Framework"
+  cat_app: "Client Application"
+
+  # SEO defaults
+  site_description: "Cross-platform desktop client suite built with C++ & Qt. Unified base UI library covering media playback, downloads, and design."

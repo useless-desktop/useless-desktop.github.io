@@ -1,0 +1,77 @@
+<header class="site-header" id="siteHeader">
+  <nav class="nav-glass">
+    <a href="{{ '/' | relative_url }}" class="nav-brand">
+      <span class="nav-brand-mark">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="10" height="10" rx="2.5" fill="currentColor" opacity="0.9"/>
+          <rect x="15" y="3" width="10" height="10" rx="2.5" fill="currentColor" opacity="0.6"/>
+          <rect x="3" y="15" width="10" height="10" rx="2.5" fill="currentColor" opacity="0.6"/>
+          <rect x="15" y="15" width="10" height="10" rx="2.5" fill="currentColor" opacity="0.9"/>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Useless <span class="nav-brand-accent">Desktop Studio</span></span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="{{ site.data.i18n[site.active_lang].nav_toggle }}" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    {% assign nav = site.navigation_zh %}
+    {% if site.active_lang == 'en' %}
+      {% assign nav = site.navigation_en %}
+    {% endif %}
+
+    <ul class="nav-links" id="navLinks">
+      {% for item in nav %}
+      <li>
+        <a href="{{ item.url | relative_url }}" class="nav-link {% if page.url == item.url %}active{% endif %}">
+          {{ item.title }}
+        </a>
+      </li>
+      {% endfor %}
+      <li>
+        <a href="{{ site.github.repo_url }}" class="nav-link nav-link-github" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </li>
+    </ul>
+
+    {% comment %}Compute correct zh/en URLs for current page{% endcomment %}
+    {% assign zh_path = page.url %}
+    {% if zh_path contains '/en/' %}
+      {% assign zh_path = zh_path | remove_first: '/en' %}
+    {% endif %}
+    {% comment %}Strip index.html for clean permalink URLs{% endcomment %}
+    {% if zh_path contains 'index.html' %}{% assign zh_path = zh_path | replace: 'index.html', '' %}{% endif %}
+    {% assign en_path = '/en' | append: zh_path %}
+    {% if en_path contains 'index.html' %}{% assign en_path = en_path | replace: 'index.html', '' %}{% endif %}
+    {% comment %}Prepend baseurl manually (bypass relative_url which adds lang prefix){% endcomment %}
+    {% assign zh_href = site.baseurl | append: zh_path %}
+    {% assign en_href = site.baseurl | append: en_path %}
+
+    <div class="lang-dropdown" id="langDropdown">
+      <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+        {% if site.active_lang == 'en' %}EN{% else %}中文{% endif %}
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <ul class="lang-menu" id="langMenu" role="menu">
+        <li role="menuitem">
+          <a href="{{ zh_href }}" data-href="{{ zh_href }}" class="lang-option" data-lang="zh">中文</a>
+        </li>
+        <li role="menuitem">
+          <a href="{{ en_href }}" data-href="{{ en_href }}" class="lang-option" data-lang="en">EN</a>
+        </li>
+      </ul>
+    </div>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="{{ site.data.i18n[site.active_lang].theme_toggle }}" title="{{ site.data.i18n[site.active_lang].theme_toggle }}">
+      <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </nav>
+</header>

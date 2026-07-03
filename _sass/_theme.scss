@@ -1,0 +1,210 @@
+// ============================================
+// Theme — CSS Custom Properties for Light/Dark
+// ============================================
+
+:root {
+  /* Background */
+  --bg-base: #eef2f8;
+  --bg-gradient: linear-gradient(135deg, #e8ecf5 0%, #f0eaf5 35%, #f5eaef 70%, #eaf0f5 100%);
+
+  /* Text */
+  --text-primary: #1a1a2e;
+  --text-secondary: #4a4a6a;
+  --text-muted: #8888a0;
+
+  /* Accent */
+  --accent: #5b7cfa;
+  --accent-2: #9d5bfa;
+  --accent-3: #fa5b9d;
+  --accent-warm: #fa8e5b;
+
+  /* Glass surfaces */
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --nav-dropdown-bg: rgba(255, 255, 255, 0.97);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.35);
+  --glass-border: rgba(255, 255, 255, 0.45);
+  --glass-border-inner: rgba(255, 255, 255, 0.25);
+  --glass-highlight: rgba(255, 255, 255, 0.65);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(30, 30, 60, 0.06);
+  --shadow-md: 0 8px 32px rgba(30, 30, 60, 0.10);
+  --shadow-lg: 0 16px 48px rgba(30, 30, 60, 0.14);
+  --shadow-glow: 0 0 40px rgba(91, 124, 250, 0.15);
+  --shadow-inset: inset 0 1px 1px rgba(255, 255, 255, 0.5);
+
+  /* Gradients */
+  --grad-accent: linear-gradient(135deg, #5b7cfa 0%, #9d5bfa 50%, #fa5b9d 100%);
+  --grad-text: linear-gradient(135deg, #5b7cfa 0%, #9d5bfa 100%);
+  --grad-warm: linear-gradient(135deg, #fa8e5b 0%, #fa5b9d 100%);
+
+  --nav-glass-glow: radial-gradient(
+    ellipse 80% 50% at 50% 0%,
+    rgba(255, 255, 255, 0.25) 0%,
+    transparent 70%
+  );
+  --nav-glass-rim: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.7) 20%,
+    rgba(255, 255, 255, 0.9) 50%,
+    rgba(255, 255, 255, 0.7) 80%,
+    transparent 100%
+  );
+
+  /* Link hover */
+  --nav-link-hover: rgba(255, 255, 255, 0.35);
+  --btn-ghost-bg: rgba(30, 30, 60, 0.06);
+  --btn-ghost-border: rgba(30, 30, 60, 0.08);
+  --btn-ghost-hover-bg: rgba(30, 30, 60, 0.1);
+
+  /* Icon & tag backgrounds */
+  --code-bg: rgba(91, 124, 250, 0.1);
+  --tag-bg: rgba(30, 30, 60, 0.05);
+  --tag-accent-bg: rgba(91, 124, 250, 0.1);
+  --icon-bg-blue: rgba(91, 124, 250, 0.1);
+  --icon-bg-purple: rgba(157, 91, 250, 0.1);
+  --icon-bg-pink: rgba(250, 91, 157, 0.1);
+  --icon-bg-warm: rgba(250, 142, 91, 0.1);
+  --icon-bg-cyan: rgba(91, 220, 250, 0.1);
+
+  /* Badge backgrounds */
+  --badge-bg-blue: rgba(91, 124, 250, 0.12);
+  --badge-bg-purple: rgba(157, 91, 250, 0.12);
+  --badge-bg-pink: rgba(250, 91, 157, 0.12);
+  --badge-bg-warm: rgba(250, 142, 91, 0.12);
+  --badge-bg-green: rgba(52, 199, 89, 0.12);
+  --badge-bg-muted: rgba(136, 136, 160, 0.12);
+
+  /* Misc UI */
+  --selection-bg: rgba(91, 124, 250, 0.25);
+  --scrollbar-thumb: rgba(91, 124, 250, 0.3);
+  --scrollbar-thumb-hover: rgba(91, 124, 250, 0.5);
+  --code-block-bg: rgba(30, 30, 60, 0.06);
+  --code-block-border: rgba(30, 30, 60, 0.08);
+  --timeline-dot-bg: #fff;
+  --timeline-line: linear-gradient(180deg, #5b7cfa, #9d5bfa, #fa5b9d);
+  --arch-item-bg: rgba(255, 255, 255, 0.5);
+  --arch-layer-app-bg: rgba(250, 142, 91, 0.08);
+  --arch-layer-app-border: rgba(250, 142, 91, 0.2);
+  --arch-layer-ui-bg: rgba(250, 91, 157, 0.08);
+  --arch-layer-ui-border: rgba(250, 91, 157, 0.2);
+  --arch-layer-base-bg: rgba(91, 124, 250, 0.08);
+  --arch-layer-base-border: rgba(91, 124, 250, 0.2);
+  --screenshot-shine: rgba(255, 255, 255, 0.1);
+  --footer-border: var(--glass-border-inner);
+
+  /* Tech pill — inline tags on homepage */
+  --tech-pill-bg: rgba(255, 255, 255, 0.4);
+  --tech-pill-hover-bg: rgba(255, 255, 255, 0.65);
+  --tech-pill-border: var(--glass-border-inner);
+
+  /* Blob decoration */
+  --blob-opacity: 0.55;
+}
+
+// ===== Dark Theme =====
+[data-theme="dark"] {
+  --bg-base: #0d0d1a;
+  --bg-gradient: linear-gradient(135deg, #0b0b18 0%, #100d1a 35%, #1a0d15 70%, #0d151a 100%);
+
+  --text-primary: #e8e8f0;
+  --text-secondary: #a0a0c0;
+  --text-muted: #6a6a8a;
+
+  --accent: #7b9cff;
+  --accent-2: #b57bff;
+  --accent-3: #ff7bad;
+  --accent-warm: #ff9e7b;
+
+  --glass-bg: rgba(18, 22, 38, 0.55);
+  --glass-bg-strong: rgba(22, 28, 48, 0.75);
+  --nav-dropdown-bg: rgba(22, 28, 48, 0.97);
+  --glass-bg-subtle: rgba(12, 16, 30, 0.35);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-inner: rgba(255, 255, 255, 0.05);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 40px rgba(123, 156, 255, 0.12);
+  --shadow-inset: inset 0 1px 1px rgba(255, 255, 255, 0.06);
+
+  --grad-accent: linear-gradient(135deg, #7b9cff 0%, #b57bff 50%, #ff7bad 100%);
+  --grad-text: linear-gradient(135deg, #7b9cff 0%, #b57bff 100%);
+  --grad-warm: linear-gradient(135deg, #ff9e7b 0%, #ff7bad 100%);
+
+  --nav-glass-glow: radial-gradient(
+    ellipse 80% 50% at 50% 0%,
+    rgba(123, 156, 255, 0.1) 0%,
+    transparent 70%
+  );
+  --nav-glass-rim: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 20%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0.08) 80%,
+    transparent 100%
+  );
+
+  --nav-link-hover: rgba(255, 255, 255, 0.08);
+  --btn-ghost-bg: rgba(255, 255, 255, 0.06);
+  --btn-ghost-border: rgba(255, 255, 255, 0.08);
+  --btn-ghost-hover-bg: rgba(255, 255, 255, 0.12);
+
+  --code-bg: rgba(123, 156, 255, 0.15);
+  --tag-bg: rgba(255, 255, 255, 0.06);
+  --tag-accent-bg: rgba(123, 156, 255, 0.12);
+  --icon-bg-blue: rgba(123, 156, 255, 0.15);
+  --icon-bg-purple: rgba(181, 123, 255, 0.15);
+  --icon-bg-pink: rgba(255, 123, 173, 0.15);
+  --icon-bg-warm: rgba(255, 158, 123, 0.15);
+  --icon-bg-cyan: rgba(123, 220, 255, 0.15);
+
+  --badge-bg-blue: rgba(123, 156, 255, 0.15);
+  --badge-bg-purple: rgba(181, 123, 255, 0.15);
+  --badge-bg-pink: rgba(255, 123, 173, 0.15);
+  --badge-bg-warm: rgba(255, 158, 123, 0.15);
+  --badge-bg-green: rgba(52, 199, 89, 0.15);
+  --badge-bg-muted: rgba(160, 160, 192, 0.12);
+
+  --selection-bg: rgba(123, 156, 255, 0.3);
+  --scrollbar-thumb: rgba(123, 156, 255, 0.25);
+  --scrollbar-thumb-hover: rgba(123, 156, 255, 0.4);
+  --code-block-bg: rgba(255, 255, 255, 0.05);
+  --code-block-border: rgba(255, 255, 255, 0.06);
+  --timeline-dot-bg: #1a1a2e;
+  --timeline-line: linear-gradient(180deg, #7b9cff, #b57bff, #ff7bad);
+  --arch-item-bg: rgba(255, 255, 255, 0.06);
+  --arch-layer-app-bg: rgba(255, 158, 123, 0.08);
+  --arch-layer-app-border: rgba(255, 158, 123, 0.15);
+  --arch-layer-ui-bg: rgba(255, 123, 173, 0.08);
+  --arch-layer-ui-border: rgba(255, 123, 173, 0.15);
+  --arch-layer-base-bg: rgba(123, 156, 255, 0.08);
+  --arch-layer-base-border: rgba(123, 156, 255, 0.15);
+  --screenshot-shine: rgba(255, 255, 255, 0.05);
+  --footer-border: var(--glass-border-inner);
+
+  /* Tech pill — translucent dark glass instead of opaque white */
+  --tech-pill-bg: rgba(255, 255, 255, 0.07);
+  --tech-pill-hover-bg: rgba(255, 255, 255, 0.14);
+  --tech-pill-border: rgba(255, 255, 255, 0.10);
+
+  --blob-opacity: 0.25;
+
+  // Adjust nav toggle for dark
+  .nav-toggle {
+    background: rgba(255, 255, 255, 0.08);
+    span { background: var(--text-primary); }
+  }
+
+  // Adjust GitHub link in dark
+  .nav-link-github {
+    background: var(--btn-ghost-bg);
+    border-color: var(--btn-ghost-border);
+    &:hover { background: var(--btn-ghost-hover-bg); }
+  }
+}

@@ -1,0 +1,80 @@
+// ============================================
+// Animated Gradient Background
+// ============================================
+
+.bg-gradient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--bg-gradient, linear-gradient(135deg, #e8ecf5 0%, #f0eaf5 35%, #f5eaef 70%, #eaf0f5 100%));
+  transition: background 0.4s $ease-glass;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: var(--blob-opacity, 0.55);
+  animation: float 20s ease-in-out infinite;
+  will-change: transform;
+  transition: opacity 0.4s $ease-glass;
+}
+
+.blob-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #5b7cfa, transparent 70%);
+  top: -150px;
+  left: -100px;
+  animation-delay: 0s;
+}
+
+.blob-2 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #9d5bfa, transparent 70%);
+  top: 30%;
+  right: -200px;
+  animation-delay: -5s;
+}
+
+.blob-3 {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, #fa5b9d, transparent 70%);
+  bottom: -100px;
+  left: 30%;
+  animation-delay: -10s;
+}
+
+.blob-4 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #5bdcfa, transparent 70%);
+  top: 50%;
+  left: 10%;
+  animation-delay: -15s;
+  opacity: 0.35;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(50px, 30px) scale(1.05);
+  }
+  50% {
+    transform: translate(-30px, 50px) scale(0.95);
+  }
+  75% {
+    transform: translate(30px, -40px) scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none;
+  }
+}

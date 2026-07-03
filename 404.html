@@ -1,0 +1,146 @@
+---
+layout: default
+title_key: "nf_title"
+permalink: /404.html
+description_key: "nf_desc"
+---
+
+{% assign t = site.data.i18n[site.active_lang] %}
+
+<div class="not-found">
+  <div class="not-found-glass">
+    <span class="nf-code">{{ t.nf_code }}</span>
+    <h1 id="nf-title" class="nf-title">{{ t.nf_title }}</h1>
+    <p id="nf-desc" class="nf-desc">{{ t.nf_desc }}</p>
+    <div class="nf-actions">
+      <a id="nf-home" href="{{ '/' | relative_url }}" class="btn btn-cta">
+        {% include icon.html name="home" %}
+        <span id="nf-home-text">{{ t.nf_home }}</span>
+      </a>
+      <a id="nf-products" href="{{ '/products/' | relative_url }}" class="btn btn-glass">
+        {% include icon.html name="layers" %}
+        <span id="nf-products-text">{{ t.hero_browse_products }}</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+.not-found {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  padding: 2rem;
+}
+
+.not-found-glass {
+  text-align: center;
+  padding: 3rem 2.5rem;
+  border-radius: 24px;
+  background: var(--glass-bg, rgba(255,255,255,0.6));
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border, rgba(145,165,255,0.18));
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  max-width: 520px;
+  width: 100%;
+  transition: background 0.4s cubic-bezier(0.4,0,0.2,1), border-color 0.4s cubic-bezier(0.4,0,0.2,1), box-shadow 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.nf-code {
+  font-size: 6rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent, #5b7cfa), var(--accent-2, #9d5bfa));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.nf-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary, #1a1a2e);
+  margin: 0 0 0.75rem;
+  transition: color 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.nf-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted, #6a6a8a);
+  margin: 0 0 2rem;
+  line-height: 1.6;
+  transition: color 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.nf-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+</style>
+
+<script>
+(function () {
+  var path = window.location.pathname || '/';
+  if (path.indexOf('/en/') === 0 && path !== '/en/404.html') {
+    window.location.replace('/en/404.html');
+    return;
+  }
+
+  var isEnglish = path.indexOf('/en/') === 0 || path === '/en' || path === '/en/';
+  var lang = isEnglish ? 'en' : 'zh';
+  var translations = {
+    zh: {
+      title: '啊哦，页面跑丢了',
+      desc: '您访问的页面不存在，或者可能已经被移到了别处。',
+      home: '回到首页',
+      products: '浏览产品',
+      pageTitle: '啊哦，页面跑丢了 - Useless Desktop Studio',
+      metaDesc: '您访问的页面不存在，或者可能已经被移到了别处。',
+      ogDesc: '您访问的页面不存在，或者可能已经被移到了别处。',
+      canonical: '/404.html'
+    },
+    en: {
+      title: 'Oops, Page Not Found',
+      desc: 'The page you are looking for doesn\'t exist or may have been moved elsewhere.',
+      home: 'Back to Home',
+      products: 'Browse Products',
+      pageTitle: 'Oops, Page Not Found - Useless Desktop Studio',
+      metaDesc: 'The page you are looking for doesn\'t exist or may have been moved elsewhere.',
+      ogDesc: 'The page you are looking for doesn\'t exist or may have been moved elsewhere.',
+      canonical: '/en/404.html'
+    }
+  };
+
+  var data = translations[lang];
+  var titleEl = document.getElementById('nf-title');
+  var descEl = document.getElementById('nf-desc');
+  var homeLink = document.getElementById('nf-home');
+  var productsLink = document.getElementById('nf-products');
+  var homeText = document.getElementById('nf-home-text');
+  var productsText = document.getElementById('nf-products-text');
+
+  if (document.documentElement) {
+    document.documentElement.lang = isEnglish ? 'en' : 'zh-CN';
+  }
+  if (titleEl) titleEl.textContent = data.title;
+  if (descEl) descEl.textContent = data.desc;
+  if (homeLink) homeLink.href = isEnglish ? '/en/' : '/';
+  if (productsLink) productsLink.href = isEnglish ? '/en/products/' : '/products/';
+  if (homeText) homeText.textContent = data.home;
+  if (productsText) productsText.textContent = data.products;
+  document.title = data.pageTitle;
+
+  var descMeta = document.querySelector('meta[name="description"]');
+  if (descMeta) descMeta.content = data.metaDesc;
+  var ogDescMeta = document.querySelector('meta[property="og:description"]');
+  if (ogDescMeta) ogDescMeta.content = data.ogDesc;
+  var canonicalLink = document.querySelector('link[rel="canonical"]');
+  if (canonicalLink) canonicalLink.href = window.location.origin + data.canonical;
+})();
+</script>
